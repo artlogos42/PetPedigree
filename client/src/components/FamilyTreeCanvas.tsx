@@ -61,12 +61,45 @@ export default function FamilyTreeCanvas({
       ctx.fillText(text, x, y);
     };
 
+    const drawMultilineText = (text: string, x: number, y: number, fontSize: number, maxChars: number = 14) => {
+      ctx.font = `400 ${fontSize}px Inter, sans-serif`;
+      ctx.fillStyle = "#000000";
+      ctx.textAlign = "center";
+      
+      if (text.length <= maxChars) {
+        ctx.fillText(text, x, y);
+      } else {
+        const words = text.split(' ');
+        let line1 = '';
+        let line2 = '';
+        
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line1 + (line1 ? ' ' : '') + words[i];
+          if (testLine.length <= maxChars) {
+            line1 = testLine;
+          } else {
+            line2 = words.slice(i).join(' ');
+            break;
+          }
+        }
+        
+        if (!line2 && line1.length > maxChars) {
+          line2 = line1.substring(maxChars);
+          line1 = line1.substring(0, maxChars);
+        }
+        
+        ctx.fillText(line1, x, y - 16);
+        ctx.fillText(line2, x, y + 16);
+      }
+    };
+
     const drawAncestor = (member: FamilyMember, x: number, y: number) => {
       if (member.name) {
-        drawText(member.name.toUpperCase(), x, y, 28, false);
+        drawMultilineText(member.name.toUpperCase(), x, y, 28);
       }
       if (member.registrationNumber) {
-        drawText(member.registrationNumber, x, y + 38, 24, false);
+        const regY = member.name && member.name.length > 14 ? y + 54 : y + 38;
+        drawText(member.registrationNumber, x, regY, 24, false);
       }
     };
 
@@ -99,25 +132,36 @@ export default function FamilyTreeCanvas({
 
     const lineStartY = grandparentY + 70;
     const parentLineEndY = parentY - 40;
+    const splitPointY = (lineStartY + parentLineEndY) / 2;
 
     ctx.beginPath();
-    ctx.moveTo(leftGrandparentX, lineStartY);
-    ctx.lineTo(leftParentX, parentLineEndY);
+    ctx.moveTo(leftParentX, parentLineEndY);
+    ctx.lineTo(leftParentX, splitPointY);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(leftCenterGrandparentX, lineStartY);
-    ctx.lineTo(leftParentX, parentLineEndY);
+    ctx.moveTo(leftParentX, splitPointY);
+    ctx.lineTo(leftGrandparentX, lineStartY);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(rightCenterGrandparentX, lineStartY);
-    ctx.lineTo(rightParentX, parentLineEndY);
+    ctx.moveTo(leftParentX, splitPointY);
+    ctx.lineTo(leftCenterGrandparentX, lineStartY);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(rightGrandparentX, lineStartY);
-    ctx.lineTo(rightParentX, parentLineEndY);
+    ctx.moveTo(rightParentX, parentLineEndY);
+    ctx.lineTo(rightParentX, splitPointY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(rightParentX, splitPointY);
+    ctx.lineTo(rightCenterGrandparentX, lineStartY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(rightParentX, splitPointY);
+    ctx.lineTo(rightGrandparentX, lineStartY);
     ctx.stroke();
 
     const parentLineStartY = parentY + 70;
