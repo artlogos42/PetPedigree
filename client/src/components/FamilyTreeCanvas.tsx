@@ -103,15 +103,16 @@ export default function FamilyTreeCanvas({
       }
     };
 
-    const leftGrandparentX = 380;
-    const leftCenterGrandparentX = 760;
-    const rightCenterGrandparentX = 2090;
-    const rightGrandparentX = 2470;
-    const grandparentY = 180;
-
     const leftParentX = 570;
     const rightParentX = 2280;
     const parentY = 720;
+    
+    const grandparentSpacing = 760;
+    const leftGrandparentX = leftParentX - grandparentSpacing;
+    const leftCenterGrandparentX = leftParentX + grandparentSpacing;
+    const rightCenterGrandparentX = rightParentX - grandparentSpacing;
+    const rightGrandparentX = rightParentX + grandparentSpacing;
+    const grandparentY = 180;
 
     const photoWidth = 825;
     const photoHeight = 675;
@@ -169,12 +170,12 @@ export default function FamilyTreeCanvas({
 
     ctx.beginPath();
     ctx.moveTo(leftParentX, parentLineStartY);
-    ctx.lineTo(centerX - 100, petLineEndY);
+    ctx.lineTo(centerX - 250, petLineEndY);
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(rightParentX, parentLineStartY);
-    ctx.lineTo(centerX + 100, petLineEndY);
+    ctx.lineTo(centerX + 250, petLineEndY);
     ctx.stroke();
 
     if (petImage) {
