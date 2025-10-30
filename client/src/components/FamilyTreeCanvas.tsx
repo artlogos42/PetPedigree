@@ -84,7 +84,7 @@ export default function FamilyTreeCanvas({
     const photoHeight = 450;
     const photoY = 630;
 
-    const petTextY = 1650;
+    const petTextY = 1150;
 
     drawAncestor(maternalGrandfather, leftGrandparentX, grandparentY);
     drawAncestor(maternalGrandmother, leftCenterGrandparentX, grandparentY);
@@ -121,16 +121,16 @@ export default function FamilyTreeCanvas({
     ctx.stroke();
 
     const parentLineStartY = parentY + 70;
-    const petLineEndY = photoY - 30;
+    const petLineEndY = petTextY - 50;
 
     ctx.beginPath();
     ctx.moveTo(leftParentX, parentLineStartY);
-    ctx.lineTo(centerX - photoWidth / 2 - 50, petLineEndY);
+    ctx.lineTo(centerX - 100, petLineEndY);
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(rightParentX, parentLineStartY);
-    ctx.lineTo(centerX + photoWidth / 2 + 50, petLineEndY);
+    ctx.lineTo(centerX + 100, petLineEndY);
     ctx.stroke();
 
     if (petImage) {
