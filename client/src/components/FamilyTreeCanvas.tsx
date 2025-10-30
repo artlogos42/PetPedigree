@@ -136,9 +136,24 @@ export default function FamilyTreeCanvas({
     if (petImage) {
       const img = new Image();
       img.onload = () => {
-        const imgX = centerX - photoWidth / 2;
-        const imgY = photoY;
-        ctx.drawImage(img, imgX, imgY, photoWidth, photoHeight);
+        const imgAspect = img.width / img.height;
+        const boxAspect = photoWidth / photoHeight;
+        
+        let drawWidth, drawHeight, drawX, drawY;
+        
+        if (imgAspect > boxAspect) {
+          drawWidth = photoWidth;
+          drawHeight = photoWidth / imgAspect;
+          drawX = centerX - drawWidth / 2;
+          drawY = photoY + (photoHeight - drawHeight) / 2;
+        } else {
+          drawHeight = photoHeight;
+          drawWidth = photoHeight * imgAspect;
+          drawX = centerX - drawWidth / 2;
+          drawY = photoY;
+        }
+        
+        ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
       };
       img.src = petImage;
     }
