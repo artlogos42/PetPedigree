@@ -54,57 +54,6 @@ export default function FamilyTreeCanvas({
     const centerX = width / 2;
     const centerY = height / 2;
 
-    const parentX = 850;
-    const grandparentX = 350;
-    const parentYOffset = 250;
-    const grandparentYTop = 250;
-    const grandparentYBottom = 1150;
-
-    const textOffsetY = 80;
-    
-    ctx.strokeStyle = "#000000";
-    ctx.lineWidth = 2;
-
-    ctx.beginPath();
-    ctx.moveTo(centerX - 200, centerY);
-    ctx.lineTo(centerX - parentX + 100, centerY - parentYOffset + textOffsetY);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(centerX - 200, centerY);
-    ctx.lineTo(centerX - parentX + 100, centerY + parentYOffset - textOffsetY);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(centerX + 200, centerY);
-    ctx.lineTo(centerX + parentX - 100, centerY - parentYOffset + textOffsetY);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(centerX + 200, centerY);
-    ctx.lineTo(centerX + parentX - 100, centerY + parentYOffset - textOffsetY);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(centerX - parentX, centerY - parentYOffset);
-    ctx.lineTo(centerX - grandparentX, grandparentYTop + textOffsetY);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(centerX - parentX, centerY - parentYOffset);
-    ctx.lineTo(centerX - grandparentX, grandparentYBottom - textOffsetY);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(centerX + parentX, centerY - parentYOffset);
-    ctx.lineTo(centerX + grandparentX, grandparentYTop + textOffsetY);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(centerX + parentX, centerY - parentYOffset);
-    ctx.lineTo(centerX + grandparentX, grandparentYBottom - textOffsetY);
-    ctx.stroke();
-
     const drawText = (text: string, x: number, y: number, fontSize: number, isBold: boolean = false) => {
       ctx.font = `${isBold ? '600' : '400'} ${fontSize}px Inter, sans-serif`;
       ctx.fillStyle = "#000000";
@@ -114,53 +63,92 @@ export default function FamilyTreeCanvas({
 
     const drawAncestor = (member: FamilyMember, x: number, y: number) => {
       if (member.name) {
-        drawText(member.name.toUpperCase(), x, y, 32, false);
+        drawText(member.name.toUpperCase(), x, y, 28, false);
       }
       if (member.registrationNumber) {
-        drawText(member.registrationNumber, x, y + 40, 28, false);
+        drawText(member.registrationNumber, x, y + 38, 24, false);
       }
     };
+
+    const leftGrandparentX = 380;
+    const leftCenterGrandparentX = 760;
+    const rightCenterGrandparentX = 2090;
+    const rightGrandparentX = 2470;
+    const grandparentY = 180;
+
+    const leftParentX = 570;
+    const rightParentX = 2280;
+    const parentY = 720;
+
+    const photoWidth = 550;
+    const photoHeight = 450;
+    const photoY = 630;
+
+    const petTextY = 1650;
+
+    drawAncestor(maternalGrandfather, leftGrandparentX, grandparentY);
+    drawAncestor(maternalGrandmother, leftCenterGrandparentX, grandparentY);
+    drawAncestor(paternalGrandfather, rightCenterGrandparentX, grandparentY);
+    drawAncestor(paternalGrandmother, rightGrandparentX, grandparentY);
+
+    drawAncestor(father, leftParentX, parentY);
+    drawAncestor(mother, rightParentX, parentY);
+
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 2.5;
+
+    const lineStartY = grandparentY + 70;
+    const parentLineEndY = parentY - 40;
+
+    ctx.beginPath();
+    ctx.moveTo(leftGrandparentX, lineStartY);
+    ctx.lineTo(leftParentX, parentLineEndY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(leftCenterGrandparentX, lineStartY);
+    ctx.lineTo(leftParentX, parentLineEndY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(rightCenterGrandparentX, lineStartY);
+    ctx.lineTo(rightParentX, parentLineEndY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(rightGrandparentX, lineStartY);
+    ctx.lineTo(rightParentX, parentLineEndY);
+    ctx.stroke();
+
+    const parentLineStartY = parentY + 70;
+    const petLineEndY = photoY - 30;
+
+    ctx.beginPath();
+    ctx.moveTo(leftParentX, parentLineStartY);
+    ctx.lineTo(centerX - photoWidth / 2 - 50, petLineEndY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(rightParentX, parentLineStartY);
+    ctx.lineTo(centerX + photoWidth / 2 + 50, petLineEndY);
+    ctx.stroke();
 
     if (petImage) {
       const img = new Image();
       img.onload = () => {
-        const imageSize = 400;
-        const imageX = centerX - imageSize / 2;
-        const imageY = centerY - imageSize / 2 - 100;
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(centerX, centerY - 100, imageSize / 2, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.clip();
-        ctx.drawImage(img, imageX, imageY, imageSize, imageSize);
-        ctx.restore();
-
-        ctx.strokeStyle = "#000000";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(centerX, centerY - 100, imageSize / 2, 0, Math.PI * 2);
-        ctx.stroke();
+        const imgX = centerX - photoWidth / 2;
+        const imgY = photoY;
+        ctx.drawImage(img, imgX, imgY, photoWidth, photoHeight);
       };
       img.src = petImage;
     }
 
     if (petName) {
-      drawText(petName.toUpperCase(), centerX, centerY + 380, 56, true);
+      drawText(petName.toUpperCase(), centerX, petTextY, 64, true);
     }
     if (petRegistration) {
-      drawText(petRegistration, centerX, centerY + 440, 40, false);
+      drawText(petRegistration, centerX, petTextY + 70, 48, false);
     }
-
-    drawAncestor(father, centerX - parentX, centerY - parentYOffset);
-    drawAncestor(mother, centerX - parentX, centerY + parentYOffset);
-    drawAncestor(paternalGrandfather, centerX + parentX, centerY - parentYOffset);
-    drawAncestor(paternalGrandmother, centerX + parentX, centerY + parentYOffset);
-
-    drawAncestor(maternalGrandfather, centerX - grandparentX, grandparentYTop);
-    drawAncestor(maternalGrandmother, centerX - grandparentX, grandparentYBottom);
-    drawAncestor({ name: paternalGrandfather.name, registrationNumber: paternalGrandfather.registrationNumber }, centerX + grandparentX, grandparentYTop);
-    drawAncestor({ name: paternalGrandmother.name, registrationNumber: paternalGrandmother.registrationNumber }, centerX + grandparentX, grandparentYBottom);
 
   }, [petName, petRegistration, petImage, father, mother, paternalGrandfather, paternalGrandmother, maternalGrandfather, maternalGrandmother]);
 
